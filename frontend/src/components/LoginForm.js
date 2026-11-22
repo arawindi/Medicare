@@ -11,7 +11,9 @@ const HOME = {
 
 export default function LoginForm() {
   const router = useRouter();
-  const next = useSearchParams().get("next");
+  const params = useSearchParams();
+  const next = params.get("next");
+  const registered = params.get("registered");
   const [values, setValues] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
@@ -57,6 +59,7 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="form">
+      {registered && <p className="notice" role="status">Account created. Please log in.</p>}
       <label htmlFor="email">Email</label>
       <input id="email" type="email" autoComplete="email" value={values.email} onChange={set("email")} />
       {errors.email && <p className="field-error">{errors.email}</p>}

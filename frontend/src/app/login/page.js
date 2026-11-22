@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import LoginForm from "@/components/LoginForm";
 
 export default function LoginPage() {
@@ -8,6 +9,9 @@ export default function LoginPage() {
       <Suspense>
         <LoginForm />
       </Suspense>
+      <p>
+        New patient? <Link href="/register">Create an account</Link>
+      </p>
     </main>
   );
 }

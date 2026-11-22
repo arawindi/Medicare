@@ -9,3 +9,7 @@ button { padding:10px 14px; border:0; border-radius:6px; background:var(--brand)
 button:disabled { opacity:.6; cursor:wait; }
 :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
 .field-error, .form-error { color:var(--danger); margin:0; font-size:.9rem; }
+.field { display:grid; gap:4px; }
+select, textarea { padding:10px; border:1px solid #9bb; border-radius:6px; font:inherit; background:#fff; }
+.hint { margin:0; font-size:.85rem; color:#4a6269; }
+.notice { margin:0 0 8px; padding:10px; border-radius:6px; background:#e3f2ef; }
