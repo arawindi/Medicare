@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSession } from "@/lib/services/catalogue";
+import { bookingBlockedReason } from "@/lib/booking";
 import NumbersLeft from "@/components/NumbersLeft";
 import { formatDate, formatTime, formatLKR, STATUS_LABEL } from "@/lib/format";
 
@@ -10,7 +11,7 @@ export default async function SessionPage({ params }) {
   if (!session) notFound();
 
   const { doctor } = session;
-  const bookable = (session.status === "SCHEDULED" || session.status === "OPEN") && session.numbersLeft > 0;
+  const blocked = bookingBlockedReason(session);
 
   return (
     <main className="page narrow">
@@ -39,10 +40,10 @@ export default async function SessionPage({ params }) {
         <dd>{STATUS_LABEL[session.status] ?? session.status}</dd>
       </dl>
 
-      {bookable ? (
-        <Link className="button" href={`/patient/book/${session.id}`}>Book this session</Link>
+      {blocked ? (
+        <p className="muted">{blocked}</p>
       ) : (
-        <p className="muted">This session cannot be booked.</p>
+        <Link className="button" href={`/patient/book/${session.id}`}>Book this session</Link>
       )}
     </main>
   );

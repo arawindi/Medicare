@@ -19,3 +19,12 @@ session: `{ id, doctorId, date, startTime, endTime, type, room, maxPatients, min
 - numbersLeft is calculated by the backend (maxPatients minus active appointments)
 
 Errors: `{ message, errors: { field: "message" } }`
+
+## Booking (CUSTOMER only, needs the login token)
+
+`POST /api/appointments` body: `{ sessionId, reason }` (reason 5 to 500 characters)
+
+- 201: `{ id, bookingReference, appointmentNumber, estimatedTime ("HH:mm"), room (null for ONLINE), status, paymentStatus }`
+- 400 validation error, 404 session not found
+- 409 with a clear `message` for each rule: session full or number taken (BR-03), already has an active appointment in this session (BR-04), booking closed (BR-05)
+- The number must never be used twice, even when two patients book the last number at the same moment.

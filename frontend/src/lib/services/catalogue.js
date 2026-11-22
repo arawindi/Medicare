@@ -2,10 +2,11 @@
 // USE_MOCK=true (default) returns fake data; USE_MOCK=false calls Spring Boot (see API_CONTRACT.md).
 import { api } from "@/lib/api";
 import { SPECIALISATIONS, DOCTORS, SESSIONS } from "@/lib/mock/catalogue";
+import { adjustSession } from "@/lib/mock/store";
 
 const USE_MOCK = process.env.USE_MOCK !== "false";
 
-const withSessions = (doctor, sessions) => ({ ...doctor, sessions });
+const withSessions = (doctor, sessions) => ({ ...doctor, sessions: sessions.map(adjustSession) });
 
 async function orNull(request) {
   try {
@@ -48,5 +49,5 @@ export async function getDoctor(id) {
 export async function getSession(id) {
   if (!USE_MOCK) return orNull(api(`/sessions/${id}`));
   const session = SESSIONS.find((s) => String(s.id) === String(id));
-  return session ? { ...session, doctor: DOCTORS.find((d) => d.id === session.doctorId) } : null;
+  return session ? { ...adjustSession(session), doctor: DOCTORS.find((d) => d.id === session.doctorId) } : null;
 }
