@@ -1,13 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-
-const HOME = {
-  CUSTOMER: "/patient/dashboard",
-  DOCTOR: "/doctor/dashboard",
-  MANAGER: "/manager/dashboard",
-  ADMIN: "/admin/dashboard",
-};
+import { ROLE_HOME as HOME } from "@/lib/roles";
 
 export default function LoginForm() {
   const router = useRouter();
