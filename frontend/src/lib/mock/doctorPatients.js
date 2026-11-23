@@ -91,3 +91,9 @@ export function mockNoShow(sessionId, appointmentId) {
   if (patient.status !== "BOOKED" && patient.status !== "ARRIVED") throw httpError(409, "This patient cannot be marked as no-show.");
   patient.status = "NO_SHOW";
 }
+
+
+export function mockFindAppointment(appointmentId) {
+  const sessionId = Math.floor(Number(appointmentId) / 100);
+  return findPatient(sessionId, appointmentId);
+}

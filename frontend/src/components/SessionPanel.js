@@ -80,7 +80,7 @@ export default function SessionPanel({ session, patients }) {
                   <td><span className="badge">{APPOINTMENT_STATUS_LABEL[p.status] ?? p.status}</span></td>
                   <td>
                     <div className="session-row">
-                      {p.status === "IN_CONSULTATION" && (
+                      {p.status === "IN_CONSULTATION" && !online && (
                         <button type="button" disabled={busy} onClick={() => run(() => completeMyPatient(session.id, p.id))}>
                           Completed
                         </button>
