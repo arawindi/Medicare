@@ -52,3 +52,20 @@ Errors: `{ message, errors: { field: "message" } }`
 
 `POST /api/appointments/{id}/feedback` body `{ rating (1 to 5), comment (optional, max 500) }` -> 201 `{ rating, comment }`
 - 409 with a clear `message` if feedback already exists for that appointment (one feedback only) or it is not COMPLETED
+
+## Notices (public)
+
+`GET /api/notices` -> `[{ id, title, body, publishedAt }]` (only published notices, newest first)
+
+## Notifications (CUSTOMER only, only the caller's own; RT-04 also pushes them live over WebSocket)
+
+- `GET /api/notifications` -> `[{ id, type, message, createdAt, read }]`
+  type: CALLED, THREE_AWAY, DELAYED, CANCELLED, CONSULTATION_STARTED
+- `GET /api/notifications/unread-count` -> `{ count }`
+- `POST /api/notifications/read-all` -> 204
+
+## Patient profile and password (CUSTOMER only)
+
+- `GET /api/patients/me` -> `{ fullName, nic, dateOfBirth, gender, phone, email, address }`
+- `PUT /api/patients/me` body `{ fullName, phone, email, address }` -> 200 with the saved profile. NIC, date of birth and gender cannot be changed. 400 with `errors`, 409 if the email is already used (BR-10).
+- `POST /api/auth/change-password` body `{ currentPassword, newPassword }` -> 204. 400 with `errors: { currentPassword: "..." }` when the current password is wrong, or the new one breaks the password rule (BR-10). The same endpoint serves staff, whose temporary password must be changed on first login.

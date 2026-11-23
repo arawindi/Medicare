@@ -22,3 +22,21 @@ export function validateRegister(v) {
   if (v.confirmPassword !== v.password) e.confirmPassword = "Passwords do not match.";
   return e;
 }
+
+export function validateProfile(v) {
+  const e = {};
+  if (v.fullName.trim().length < 3) e.fullName = "Enter your full name.";
+  if (!PHONE.test(v.phone.trim())) e.phone = "Enter a phone number like 0771234567.";
+  if (!EMAIL.test(v.email.trim())) e.email = "Enter a valid email address.";
+  if (v.address.trim().length < 5) e.address = "Enter your address.";
+  return e;
+}
+
+export function validatePasswordChange(v) {
+  const e = {};
+  if (!v.currentPassword) e.currentPassword = "Enter your current password.";
+  if (!PASSWORD.test(v.newPassword)) e.newPassword = "Use 8+ characters with a letter, a number and a symbol.";
+  else if (v.newPassword === v.currentPassword) e.newPassword = "Choose a different password from your current one.";
+  if (v.confirmPassword !== v.newPassword) e.confirmPassword = "Passwords do not match.";
+  return e;
+}

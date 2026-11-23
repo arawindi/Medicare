@@ -1,7 +1,7 @@
 const TZ = "Asia/Colombo";
 
 export function formatDate(iso) {
-  const d = new Date(`${iso}T00:00:00+05:30`);
+  const d = new Date(iso.includes("T") ? iso : `${iso}T00:00:00+05:30`);
   return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: TZ });
 }
 
@@ -32,3 +32,19 @@ export const APPOINTMENT_STATUS_LABEL = {
 };
 
 export const PAYMENT_LABEL = { PENDING: "Payment pending", PAID: "Paid" };
+
+export function formatDateTime(iso) {
+  return new Date(iso).toLocaleString("en-GB", {
+    day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: TZ,
+  });
+}
+
+export const NOTIFICATION_LABEL = {
+  CALLED: "Called",
+  THREE_AWAY: "3 numbers away",
+  DELAYED: "Delayed",
+  CANCELLED: "Cancelled",
+  CONSULTATION_STARTED: "Consultation started",
+};
+
+export const GENDER_LABEL = { MALE: "Male", FEMALE: "Female", OTHER: "Other" };

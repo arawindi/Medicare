@@ -2,6 +2,8 @@
 const store =
   globalThis.__mockStore ?? (globalThis.__mockStore = { mine: new Set(), created: [], cancelled: new Set() });
 store.feedback ??= new Map(); // appointment id -> { rating, comment }
+store.notificationsRead ??= false;
+store.profile ??= null;
 
 export const mockStore = store;
 
