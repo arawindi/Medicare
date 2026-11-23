@@ -47,6 +47,9 @@ export default function AppointmentCard({ appointment: a }) {
       )}
       {a.status === "BOOKED" && !cancelReason && <CancelButton appointmentId={a.id} />}
       {cancelReason && <p className="muted">{cancelReason}</p>}
+      {a.status === "COMPLETED" && (
+        <Link href={`/patient/summary/${a.id}`}>View summary and prescription</Link>
+      )}
     </article>
   );
 }

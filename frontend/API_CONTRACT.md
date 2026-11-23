@@ -40,3 +40,15 @@ Errors: `{ message, errors: { field: "message" } }`
 
 `POST /api/appointments/{id}/cancel` -> 204. 404 if it is not the caller's appointment.
 409 with a clear `message` if it is paid, or less than 3 hours before the session (BR-07). The appointment is kept with status CANCELLED, never deleted.
+
+## Consultation summary and feedback (CUSTOMER only, own COMPLETED appointments)
+
+`GET /api/appointments/{id}/summary` ->
+`{ appointment: { id, bookingReference, status, session: { date, startTime, type, doctor: { fullName, specialisation } } },
+   consultation: { diagnosis, advice, prescription: [{ medicine, dosage, frequency, duration }] },
+   feedback: null | { rating, comment } }`
+- 404 if it is not the caller's appointment or it is not COMPLETED
+- Decrypt diagnosis, advice and prescription here. Every opening of a consultation record goes to the audit log (user, action, time, IP, no medical data).
+
+`POST /api/appointments/{id}/feedback` body `{ rating (1 to 5), comment (optional, max 500) }` -> 201 `{ rating, comment }`
+- 409 with a clear `message` if feedback already exists for that appointment (one feedback only) or it is not COMPLETED
