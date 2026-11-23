@@ -28,3 +28,15 @@ Errors: `{ message, errors: { field: "message" } }`
 - 400 validation error, 404 session not found
 - 409 with a clear `message` for each rule: session full or number taken (BR-03), already has an active appointment in this session (BR-04), booking closed (BR-05)
 - The number must never be used twice, even when two patients book the last number at the same moment.
+
+## My appointments (CUSTOMER only; the server returns only the logged-in patient's own)
+
+`GET /api/appointments/mine` ->
+`[{ id, bookingReference, appointmentNumber, estimatedTime ("HH:mm"), status, paymentStatus, session: { id, date, startTime, endTime, type, room, status, nowServing, doctor: { id, fullName, specialisation } } }]`
+
+- appointment status: BOOKED, ARRIVED, IN_CONSULTATION, COMPLETED, NO_SHOW, CANCELLED
+- paymentStatus: PENDING or PAID
+- session.nowServing: the number being served now (null before the session starts); later also pushed live over WebSocket (RT-01)
+
+`POST /api/appointments/{id}/cancel` -> 204. 404 if it is not the caller's appointment.
+409 with a clear `message` if it is paid, or less than 3 hours before the session (BR-07). The appointment is kept with status CANCELLED, never deleted.

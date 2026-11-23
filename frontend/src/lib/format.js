@@ -21,3 +21,14 @@ export const STATUS_LABEL = {
   COMPLETED: "Completed",
   CANCELLED: "Cancelled",
 };
+
+export const APPOINTMENT_STATUS_LABEL = {
+  BOOKED: "Booked",
+  ARRIVED: "Arrived",
+  IN_CONSULTATION: "In consultation",
+  COMPLETED: "Completed",
+  NO_SHOW: "No-show",
+  CANCELLED: "Cancelled",
+};
+
+export const PAYMENT_LABEL = { PENDING: "Payment pending", PAID: "Paid" };

@@ -19,3 +19,18 @@ export function bookingBlockedReason(session, now = new Date()) {
   }
   return null;
 }
+
+export const ACTIVE_STATUSES = ["BOOKED", "ARRIVED", "IN_CONSULTATION"];
+
+// BR-07: an unpaid appointment can be cancelled until 3 hours before the session.
+// Returns a message when it cannot be cancelled, or null when it can (the server checks again).
+export function cancelBlockedReason(appointment, now = new Date()) {
+  if (appointment.status !== "BOOKED") return "Only booked appointments can be cancelled.";
+  if (appointment.paymentStatus === "PAID") return "Paid appointments cannot be cancelled online.";
+  const s = appointment.session;
+  const start = new Date(`${s.date}T${s.startTime.slice(0, 5)}:00+05:30`);
+  if (now >= new Date(start.getTime() - 3 * 60 * 60 * 1000)) {
+    return "Appointments can only be cancelled until 3 hours before the session.";
+  }
+  return null;
+}

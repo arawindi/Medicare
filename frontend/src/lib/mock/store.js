@@ -1,5 +1,6 @@
-// Remembers what the demo user booked while USE_MOCK=true (lives until the dev server restarts).
-const store = globalThis.__mockStore ?? (globalThis.__mockStore = { mine: new Set() });
+// Remembers what the demo user did while USE_MOCK=true (lives until the dev server restarts).
+const store =
+  globalThis.__mockStore ?? (globalThis.__mockStore = { mine: new Set(), created: [], cancelled: new Set() });
 
 export const mockStore = store;
 

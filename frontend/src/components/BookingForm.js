@@ -55,7 +55,7 @@ export default function BookingForm({ session }) {
             </>
           )}
         </dl>
-        <Link className="button" href="/patient/dashboard">Go to my dashboard</Link>
+        <Link className="button" href="/patient/appointments">View my appointments</Link>
         <Link href="/doctors">Find another doctor</Link>
       </section>
     );

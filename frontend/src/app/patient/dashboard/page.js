@@ -1,5 +1,15 @@
-import AreaPage from "@/components/AreaPage";
+import Link from "next/link";
 
-export default function Page() {
-  return <AreaPage title="Patient dashboard" role="CUSTOMER" />;
+export const metadata = { title: "Patient dashboard | MediChannel" };
+
+export default function PatientDashboard() {
+  return (
+    <main className="page">
+      <h1>Patient dashboard</h1>
+      <ul className="session-list">
+        <li><Link href="/doctors">Find a doctor</Link></li>
+        <li><Link href="/patient/appointments">My appointments</Link></li>
+      </ul>
+    </main>
+  );
 }
