@@ -1,4 +1,4 @@
--- MediChannel PostgreSQL schema
+-- MediChannel PostgreSQL
 -- PostgreSQL 15+. Application-managed AES-256-GCM encryption is expected.
 -- Ciphertext columns contain the 12-byte GCM nonce followed by ciphertext and tag.
 -- Never place encryption/JWT/database secrets in this repository.
