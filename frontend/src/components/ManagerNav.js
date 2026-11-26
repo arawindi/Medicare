@@ -6,8 +6,8 @@ const LINKS = [
   { href: "/manager/dashboard", label: "Dashboard" },
   { href: "/manager/specialisations", label: "Specialisations" },
   { href: "/manager/rooms", label: "Rooms" },
-  { href: "/manager/rooms", label: "Rooms" },
   { href: "/manager/doctors", label: "Doctors" },
+  { href: "/manager/sessions", label: "Sessions" },
 ];
 
 export default function ManagerNav() {
