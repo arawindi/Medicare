@@ -89,3 +89,17 @@ export function mockCancelSession(id) {
   s.status = "CANCELLED";
   return { cancelledAppointments: s.bookedCount };
 }
+
+
+// Used by the reception mock: today's sessions, and taking the next appointment number (BR-03).
+export function mockSessionsOnDate(date) {
+  return store.sessions.filter((s) => s.date === date).map(withNames);
+}
+
+export function mockTakeNumber(id) {
+  const s = find(id);
+  if (!CHANGEABLE.includes(s.status)) throw httpError(409, "This session is not open for bookings.");
+  if (s.bookedCount >= s.maxPatients) throw httpError(409, "No numbers are left in this session.");
+  s.bookedCount += 1;
+  return { number: s.bookedCount, session: withNames(s) };
+}
