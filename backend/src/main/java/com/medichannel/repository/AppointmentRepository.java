@@ -18,4 +18,8 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     Optional<Integer> findMaxAppointmentNumberBySessionId(@Param("sessionId") Long sessionId);
 
     List<Appointment> findByPatientIdOrderByIdDesc(Long patientId);
+
+    List<Appointment> findBySessionIdOrderByAppointmentNumberAsc(Long sessionId);
+
+    Optional<Appointment> findBySessionIdAndAppointmentNumber(Long sessionId, int appointmentNumber);
 }
