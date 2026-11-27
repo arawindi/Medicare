@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain,text/html
+    min-response-size: 1024
+
+spring:
+  application:
+    name: medichannel-api
+  jackson:
+    time-zone: Asia/Colombo
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Colombo
+    open-in-view: false
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_URL:http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+  security:
+    aes-key: ${AES_ENCRYPTION_KEY}
+    hmac-key: ${HMAC_SECRET_KEY}
+  admin:
+    email: ${INITIAL_ADMIN_EMAIL}
+    password: ${INITIAL_ADMIN_PASSWORD}
+    full-name: ${INITIAL_ADMIN_NAME:System Administrator}
