@@ -2,7 +2,7 @@ import Link from "next/link";
 import LiveQueue from "./LiveQueue";
 import CancelButton from "./CancelButton";
 import { ACTIVE_STATUSES, cancelBlockedReason } from "@/lib/booking";
-import { formatDate, formatTime, APPOINTMENT_STATUS_LABEL, PAYMENT_LABEL } from "@/lib/format";
+import { formatDate, formatTime, APPOINTMENT_STATUS_LABEL, PAYMENT_LABEL, STATUS_TONE, PAYMENT_TONE } from "@/lib/format";
 
 export default function AppointmentCard({ appointment: a }) {
   const { session } = a;
@@ -14,8 +14,8 @@ export default function AppointmentCard({ appointment: a }) {
       <h3><Link href={`/doctors/${session.doctor.id}`}>{session.doctor.fullName}</Link></h3>
       <p className="muted">{session.doctor.specialisation}</p>
       <p>
-        <span className="badge">{APPOINTMENT_STATUS_LABEL[a.status] ?? a.status}</span>{" "}
-        <span className="badge">{PAYMENT_LABEL[a.paymentStatus] ?? a.paymentStatus}</span>
+        <span className="badge" data-tone={STATUS_TONE[a.status]}>{APPOINTMENT_STATUS_LABEL[a.status] ?? a.status}</span>{" "}
+        <span className="badge" data-tone={PAYMENT_TONE[a.paymentStatus]}>{PAYMENT_LABEL[a.paymentStatus] ?? a.paymentStatus}</span>
       </p>
       <dl className="details">
         <dt>Date</dt>

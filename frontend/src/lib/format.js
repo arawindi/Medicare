@@ -48,3 +48,18 @@ export const NOTIFICATION_LABEL = {
 };
 
 export const GENDER_LABEL = { MALE: "Male", FEMALE: "Female", OTHER: "Other" };
+
+// Badge colours (see data-tone in globals.css)
+export const STATUS_TONE = {
+  BOOKED: "info",
+  ARRIVED: "warn",
+  IN_CONSULTATION: undefined,
+  COMPLETED: "success",
+  NO_SHOW: "danger",
+  CANCELLED: "danger",
+};
+export const PAYMENT_TONE = { PENDING: "warn", PAID: "success" };
+
+// "Dr. Nimali Fernando" -> "NF"
+export const initials = (name) =>
+  name.replace(/^Dr\.?\s+/i, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();

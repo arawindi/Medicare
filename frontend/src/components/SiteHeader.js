@@ -9,11 +9,18 @@ import LogoutButton from "./LogoutButton";
 export default async function SiteHeader() {
   const claims = decodeJwt((await cookies()).get("mc_token")?.value);
   const unread = claims?.role === "CUSTOMER" ? await getUnreadCount().catch(() => 0) : 0;
+  const showBook = !claims || claims.role === "CUSTOMER";
 
   return (
     <header className="site-header">
       <nav aria-label="Main">
-        <Link href="/" className="brand">MediChannel</Link>
+        <Link href="/" className="brand">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="currentColor" />
+            <path d="M12 6h4v6h6v4h-6v6h-4v-6H6v-4h6z" fill="#fff" />
+          </svg>
+          MediChannel
+        </Link>
         <Link href="/doctors">Find a doctor</Link>
         <Link href="/notices">Notices</Link>
         <div className="nav-end">
@@ -34,6 +41,7 @@ export default async function SiteHeader() {
               <Link href="/register">Register</Link>
             </>
           )}
+          {showBook && <Link className="button" href="/doctors">Book now</Link>}
         </div>
       </nav>
     </header>
