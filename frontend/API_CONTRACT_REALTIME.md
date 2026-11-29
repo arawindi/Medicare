@@ -32,3 +32,18 @@ MESSAGE: `{ id, senderId, senderRole, text, sentAt }`
 
 Reconnects automatically (1 s, 2 s, 4 s ... up to 30 s) with a fresh ticket each time, subscribes again,
 and reloads the latest numbers over REST so no update is lost.
+
+## Online consultation chat (RT-03), details
+
+`GET /api/consultations/{appointmentId}` (the patient or the doctor of that appointment only) ->
+`{ appointmentId, status: WAITING | ACTIVE | ENDED, doctor: { fullName, specialisation }, messages: [{ id, senderId, senderRole: PATIENT | DOCTOR, text, sentAt }] }`
+- 404 if it is not the caller's appointment or it is not an ONLINE appointment
+- Messages must be stored encrypted and may be read only by those two people
+
+Events on `/topic/consultations/{appointmentId}` (JSON, one per message):
+- `{ type: "MESSAGE", message: { id, senderId, senderRole, text, sentAt } }`: sent to both people, including the sender
+- `{ type: "TYPING", senderRole }`
+- `{ type: "STARTED" }`: the doctor started the consultation (the patient's chat box becomes active)
+- `{ type: "ENDED" }`: the consultation is over (the chat box becomes read-only)
+
+Rules the frontend also checks: a message has 1 to 1000 characters; messages can be sent only while the status is ACTIVE.

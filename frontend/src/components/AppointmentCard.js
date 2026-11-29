@@ -45,6 +45,11 @@ export default function AppointmentCard({ appointment: a }) {
       {active && session.status === "IN_PROGRESS" && (
         <LiveQueue sessionId={session.id} initialNowServing={session.nowServing} myNumber={a.appointmentNumber} />
       )}
+      {session.type === "ONLINE" && active && (
+        <Link className="button" href={`/patient/consultation/${a.id}`}>
+          {a.status === "IN_CONSULTATION" ? "Join consultation" : "Open consultation room"}
+        </Link>
+      )}
       {a.status === "BOOKED" && !cancelReason && <CancelButton appointmentId={a.id} />}
       {cancelReason && <p className="muted">{cancelReason}</p>}
       {a.status === "COMPLETED" && (

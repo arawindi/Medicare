@@ -25,4 +25,8 @@ export const MOCK_APPOINTMENTS = [
     session: { id: 114, date: daysFromToday(-4), startTime: "17:00", endTime: "20:00", type: "PHYSICAL", room: "Room 3", status: "COMPLETED", nowServing: null, doctor: doctorOf(1) },
   },
   { id: 9005, bookingReference: "MC-2026-H5V1YE", appointmentNumber: 9, estimatedTime: "11:00", status: "CANCELLED", paymentStatus: "PENDING", session: fromCatalogue(109) },
+  {
+    id: 9006, bookingReference: "MC-2026-Q8D4VN", appointmentNumber: 2, estimatedTime: "17:15", status: "IN_CONSULTATION", paymentStatus: "PAID",
+    session: { id: 115, date: daysFromToday(0), startTime: "17:00", endTime: "19:00", type: "ONLINE", room: null, status: "IN_PROGRESS", nowServing: 2, doctor: doctorOf(1) },
+  },
 ];

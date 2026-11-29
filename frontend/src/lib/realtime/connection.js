@@ -96,6 +96,13 @@ export function subscribe(topic, cb) {
   };
 }
 
+// Sends a JSON message to the server (for example a chat message). Fails when the connection is down.
+export async function publish(destination, body) {
+  await ensureClient();
+  if (!client?.connected) throw new Error("Not connected");
+  client.publish({ destination, body: JSON.stringify(body) });
+}
+
 export function onStatus(fn) {
   statusListeners.add(fn);
   fn(status);
