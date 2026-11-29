@@ -4,6 +4,11 @@
 # Log file
 *.log
 
+# Local environment files
+.env
+.env.*
+!.env.example
+
 # BlueJ files
 *.ctxt
 
@@ -22,3 +27,5 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+.neon
+node_modules/
