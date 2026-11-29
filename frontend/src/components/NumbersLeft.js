@@ -12,8 +12,8 @@ export default function NumbersLeft({ sessionId, initial }) {
       const res = await fetch(`/api/proxy/sessions/${sessionId}`);
       return (await res.json()).numbersLeft;
     },
-    // Demo mode: someone books a number every 20 seconds.
-    simulate: (n) => Math.max(0, n - 1),
+    // Demo mode: someone books a number every 20 seconds, until 2 are left.
+    simulate: (n) => (n > 2 ? n - 1 : n),
     everyMs: 20000,
   });
 
