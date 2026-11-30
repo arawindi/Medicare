@@ -1,0 +1,16 @@
+.room { display:grid; gap:12px; margin-top:12px; }
+.status { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.log { list-style:none; margin:0; padding:16px; height:min(55vh, 460px); overflow-y:auto; display:flex; flex-direction:column; gap:10px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); }
+.mine, .theirs { display:flex; }
+.mine { justify-content:flex-end; }
+.bubble { max-width:80%; padding:10px 14px; border-radius:14px; overflow-wrap:anywhere; color:var(--ink); }
+.bubble p { margin:0; white-space:pre-wrap; }
+.mine .bubble { background:var(--cyan); border-bottom-right-radius:4px; }
+.theirs .bubble { background:var(--tint-soft); border-bottom-left-radius:4px; }
+.meta { display:block; margin-top:4px; font-size:.75rem; font-weight:500; }
+.empty { margin:auto; color:var(--ink-soft); text-align:center; }
+.typing { margin:0; min-height:1.5em; color:var(--ink-soft); font-style:italic; }
+.form { display:grid; gap:8px; }
+.counter { margin:0; text-align:right; font-size:.85rem; color:var(--ink-soft); }
+.near { color:var(--danger); font-weight:600; }
+.note { margin:0; padding:10px 14px; border-radius:10px; background:var(--tint); color:var(--ink); }

@@ -4,6 +4,7 @@ import { decodeJwt } from "@/lib/jwt";
 import { ROLE_HOME } from "@/lib/roles";
 import { getUnreadCount } from "@/lib/services/notifications";
 import LogoutButton from "./LogoutButton";
+import LiveNotifications from "./LiveNotifications";
 
 // Shows different links for guests and logged-in users. Patients also see their unread notification count.
 export default async function SiteHeader() {
@@ -26,6 +27,7 @@ export default async function SiteHeader() {
         <div className="nav-end">
           {claims ? (
             <>
+              {claims.role === "CUSTOMER" && <LiveNotifications />}
               {claims.role === "CUSTOMER" && (
                 <Link href="/patient/notifications">
                   Notifications
