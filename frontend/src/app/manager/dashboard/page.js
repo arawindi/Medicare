@@ -1,5 +1,6 @@
 import { getManagerDashboard } from "@/lib/services/managerDashboard";
 import StatCard from "@/components/StatCard";
+import LiveNowServing from "@/components/LiveNowServing";
 import { formatDate, formatTime, STATUS_LABEL } from "@/lib/format";
 
 export const metadata = { title: "Manager dashboard | MediChannel" };
@@ -44,7 +45,7 @@ export default async function ManagerDashboardPage() {
                     <td>{s.type === "ONLINE" ? "Online" : `Physical, ${s.room}`}</td>
                     <td><span className="badge">{STATUS_LABEL[s.status] ?? s.status}</span></td>
                     <td>{s.bookedCount} of {s.maxPatients}</td>
-                    <td>{s.status === "IN_PROGRESS" ? (s.nowServing ?? "Not started") : "–"}</td>
+                    <td>{s.status === "IN_PROGRESS" ? <LiveNowServing sessionId={s.id} initial={s.nowServing} bookedCount={s.bookedCount} /> : "–"}</td>
                   </tr>
                 ))}
               </tbody>
