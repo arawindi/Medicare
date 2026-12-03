@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startMySession, endMySession, callNext, completeMyPatient, markPatientNoShow } from "@/lib/actions/doctorSession";
 import { APPOINTMENT_STATUS_LABEL } from "@/lib/format";
+import LiveBadge from "./LiveBadge";
+import { REALTIME_MODE } from "@/lib/realtime/mode";
+import { useLiveValue } from "@/lib/realtime/useLiveValue";
 
 // Patient list and the doctor's controls for one session.
 // RT-01 will plug in here: replace router.refresh() with live updates over WebSocket.
@@ -11,6 +14,15 @@ export default function SessionPanel({ session, patients }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  
+  // RT-01: the number being served updates live. In demo mode the value from the server is used.
+  const live = useLiveValue({
+    topic: `/topic/sessions/${session.id}/queue`,
+    initial: session.nowServing,
+    pick: (msg) => msg.nowServing,
+    refetch: async () => (await (await fetch(`/api/proxy/doctor/sessions/${session.id}`)).json()).session.nowServing,
+  });
+  const nowServing = REALTIME_MODE === "mock" ? session.nowServing : live.value;
 
   async function run(action) {
     setBusy(true);
@@ -33,7 +45,8 @@ export default function SessionPanel({ session, patients }) {
   return (
     <section>
       <p aria-live="polite">
-        <strong>Now serving: {session.nowServing ?? "not started"}</strong>
+          <strong>Now serving: {nowServing ?? "not started"}</strong>{" "}
+        {REALTIME_MODE !== "mock" && <LiveBadge status={live.status} />}
       </p>
 
       <div className="session-row">
