@@ -50,6 +50,10 @@ erDiagram
         bigint specialisation_id FK
         varchar slmc_registration_no UK
         bytea_array name_search_tokens
+<<<<<<< Updated upstream
+=======
+        numeric default_fee_lkr
+>>>>>>> Stashed changes
     }
     ROOMS {
         bigint id PK

@@ -2,7 +2,11 @@
 import { api } from "@/lib/api";
 import { NOTIFICATIONS } from "@/lib/mock/account";
 
+<<<<<<< Updated upstream
 const USE_MOCK = process.env.USE_MOCK !== "false";
+=======
+const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
+>>>>>>> Stashed changes
 
 // Mock mode: two more notifications "arrive" 1 and 2 minutes after the dev server starts,
 // so the live count in the navbar has something to show.

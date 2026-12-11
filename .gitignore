@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # Compiled class file
 *.class
 
@@ -20,5 +21,31 @@
 *.rar
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+=======
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated builds
+**/node_modules/
+**/.next/
+**/target/
+**/dist/
+
+# Logs and runtime files
+*.log
+.DS_Store
+npm-debug.log*
+
+# IDE files
+.vscode/
+.idea/
+
+# OS / build artifacts
+*.class
+*.jar
+*.war
+>>>>>>> Stashed changes
 hs_err_pid*
 replay_pid*

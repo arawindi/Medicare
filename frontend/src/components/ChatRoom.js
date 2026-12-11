@@ -49,9 +49,15 @@ export default function ChatRoom({ appointmentId, doctorName, initialStatus, ini
         setDoctorTyping(false);
       } else if (event.type === "TYPING") {
         if (event.senderRole !== "PATIENT") {
+<<<<<<< Updated upstream
           setDoctorTyping(true);
           clearTimeout(typingTimer.current);
           typingTimer.current = setTimeout(() => setDoctorTyping(false), 3000);
+=======
+          setDoctorTyping(Boolean(event.typing));
+          clearTimeout(typingTimer.current);
+          if (event.typing) typingTimer.current = setTimeout(() => setDoctorTyping(false), 3000);
+>>>>>>> Stashed changes
         }
       } else if (event.type === "STARTED") {
         setStatus("ACTIVE");
@@ -99,7 +105,11 @@ export default function ChatRoom({ appointmentId, doctorName, initialStatus, ini
     // Tell the doctor we are typing, at most once every 2 seconds.
     if (!mock && status === "ACTIVE" && Date.now() - lastTypingSent.current > 2000) {
       lastTypingSent.current = Date.now();
+<<<<<<< Updated upstream
       publish(`/app/consultations/${appointmentId}/typing`, {}).catch(() => {});
+=======
+      publish(`/app/consultations/${appointmentId}/typing`, { typing: true }).catch(() => {});
+>>>>>>> Stashed changes
     }
   }
 

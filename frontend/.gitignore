@@ -1,4 +1,18 @@
+<<<<<<< Updated upstream
 .env
 .env.local
 node_modules
 .next
+=======
+# Local environment secrets
+.env*
+!.env.example
+
+# Generated dependencies and builds
+node_modules
+.next
+
+# Logs and local tooling
+npm-debug.log*
+.DS_Store
+>>>>>>> Stashed changes

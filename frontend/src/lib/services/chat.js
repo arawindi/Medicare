@@ -3,7 +3,11 @@ import { api } from "@/lib/api";
 import { listMyAppointments } from "@/lib/services/appointments";
 import { MOCK_MESSAGES } from "@/lib/mock/chat";
 
+<<<<<<< Updated upstream
 const USE_MOCK = process.env.USE_MOCK !== "false";
+=======
+const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
+>>>>>>> Stashed changes
 
 // Returns { appointmentId, status: WAITING | ACTIVE | ENDED, doctor, messages }, or null when there is none (404).
 export async function getConsultation(appointmentId) {

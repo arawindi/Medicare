@@ -7,7 +7,11 @@
 import { api } from "@/lib/api";
 import * as mock from "@/lib/mock/managerFeedback";
 
+<<<<<<< Updated upstream
 const USE_MOCK = process.env.USE_MOCK !== "false";
+=======
+const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
+>>>>>>> Stashed changes
 
 export async function listFeedback() {
   if (!USE_MOCK) return api("/manager/feedback");

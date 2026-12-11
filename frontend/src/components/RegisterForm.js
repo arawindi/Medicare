@@ -2,7 +2,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import FormField from "./FormField";
+<<<<<<< Updated upstream
 import { api } from "@/lib/api";
+=======
+>>>>>>> Stashed changes
 import { validateRegister } from "@/lib/validators";
 
 const EMPTY = {
@@ -39,7 +42,21 @@ export default function RegisterForm() {
 
     setLoading(true);
     try {
+<<<<<<< Updated upstream
       await api("/auth/register", { method: "POST", body });
+=======
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const err = new Error(data?.message ?? "Something went wrong. Try again.");
+        err.fieldErrors = data?.errors ?? data?.fieldErrors;
+        throw err;
+      }
+>>>>>>> Stashed changes
       router.push("/login?registered=1");
     } catch (err) {
       if (err.fieldErrors) setErrors(err.fieldErrors); // { field: "message" } from the server

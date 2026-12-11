@@ -1,16 +1,48 @@
 "use client";
+<<<<<<< Updated upstream
 import { useState } from "react";
+=======
+import { useEffect, useState } from "react";
+>>>>>>> Stashed changes
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { startMySession, endMySession, callNext, completeMyPatient, markPatientNoShow } from "@/lib/actions/doctorSession";
 import { APPOINTMENT_STATUS_LABEL } from "@/lib/format";
+<<<<<<< Updated upstream
 
 // Patient list and the doctor's controls for one session.
 // RT-01 will plug in here: replace router.refresh() with live updates over WebSocket.
+=======
+import { useLiveValue } from "@/lib/realtime/useLiveValue";
+import { REALTIME_MODE } from "@/lib/realtime/mode";
+import { subscribe } from "@/lib/realtime/connection";
+import LiveBadge from "./LiveBadge";
+
+// Patient list and the doctor's controls for one session. Queue changes are observed over STOMP in live mode.
+>>>>>>> Stashed changes
 export default function SessionPanel({ session, patients }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+<<<<<<< Updated upstream
+=======
+  const { value: nowServing, status: liveStatus } = useLiveValue({
+    topic: `/topic/sessions/${session.id}/queue`,
+    initial: session.nowServing ?? null,
+    pick: (message) => message.nowServing ?? null,
+    refetch: async () => {
+      const response = await fetch(`/api/proxy/sessions/${session.id}`, { cache: "no-store" });
+      if (!response.ok) throw new Error("Could not refresh the session queue");
+      return (await response.json()).nowServing ?? null;
+    },
+  });
+
+  useEffect(() => {
+    if (REALTIME_MODE === "mock") return undefined;
+    const stop = subscribe(`/topic/sessions/${session.id}/queue`, () => router.refresh());
+    return stop;
+  }, [session.id, router]);
+>>>>>>> Stashed changes
 
   async function run(action) {
     setBusy(true);
@@ -33,7 +65,11 @@ export default function SessionPanel({ session, patients }) {
   return (
     <section>
       <p aria-live="polite">
+<<<<<<< Updated upstream
         <strong>Now serving: {session.nowServing ?? "not started"}</strong>
+=======
+        <strong>Now serving: {nowServing ?? "not started"}</strong> <LiveBadge status={liveStatus} />
+>>>>>>> Stashed changes
       </p>
 
       <div className="session-row">

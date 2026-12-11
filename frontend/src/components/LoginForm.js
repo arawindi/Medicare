@@ -40,7 +40,16 @@ export default function LoginForm() {
         return;
       }
       const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+<<<<<<< Updated upstream
       router.push(safeNext ?? HOME[data.role] ?? "/");
+=======
+      const destination = safeNext ?? HOME[data.role] ?? "/";
+      if (data.mustChangePassword) {
+        router.push(`/change-password?next=${encodeURIComponent(destination)}`);
+      } else {
+        router.push(destination);
+      }
+>>>>>>> Stashed changes
       router.refresh();
     } catch {
       setFormError("Could not reach the server. Check your connection.");

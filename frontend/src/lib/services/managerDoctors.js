@@ -10,7 +10,11 @@
 import { api } from "@/lib/api";
 import * as mock from "@/lib/mock/managerDoctors";
 
+<<<<<<< Updated upstream
 const USE_MOCK = process.env.USE_MOCK !== "false";
+=======
+const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
+>>>>>>> Stashed changes
 
 const orNull = async (request) => {
   try {
@@ -26,6 +30,14 @@ export async function listDoctors() {
   return mock.mockListDoctors();
 }
 
+<<<<<<< Updated upstream
+=======
+export async function listUnlinkedDoctorAccounts() {
+  if (!USE_MOCK) return api("/manager/doctors/unlinked-accounts");
+  return []; // Mock mode has no ADMIN-created unlinked accounts.
+}
+
+>>>>>>> Stashed changes
 export async function getDoctor(id) {
   if (!USE_MOCK) return orNull(api(`/manager/doctors/${id}`));
   return orNull(Promise.resolve().then(() => mock.mockGetDoctor(id)));

@@ -6,7 +6,11 @@ import { bookingBlockedReason, cancelBlockedReason } from "@/lib/booking";
 import { mockStore } from "@/lib/mock/store";
 import { MOCK_APPOINTMENTS } from "@/lib/mock/appointments";
 
+<<<<<<< Updated upstream
 const USE_MOCK = process.env.USE_MOCK !== "false";
+=======
+const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
+>>>>>>> Stashed changes
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
 
@@ -39,7 +43,14 @@ export async function createAppointment({ sessionId, reason }) {
 
   mockStore.mine.add(session.id);
 
+<<<<<<< Updated upstream
   const number = session.maxPatients - session.numbersLeft + 1;
+=======
+  const seededAllocated = Math.max(0, session.maxPatients - session.numbersLeft);
+  const lastAllocated = Math.max(seededAllocated, mockStore.lastAllocated.get(session.id) ?? seededAllocated);
+  const number = lastAllocated + 1;
+  mockStore.lastAllocated.set(session.id, number);
+>>>>>>> Stashed changes
   // BR-06: start time + (number - 1) x minutes per patient (no delay in mock data)
   const [h, m] = session.startTime.split(":").map(Number);
   const total = h * 60 + m + (number - 1) * session.minutesPerPatient;
@@ -75,6 +86,10 @@ export async function cancelAppointment(appointmentId) {
   if (blocked) throw httpError(409, blocked);
 
   mockStore.cancelled.add(appointment.id);
+<<<<<<< Updated upstream
   mockStore.mine.delete(appointment.session.id); // the number is released and the session can be booked again
+=======
+  mockStore.mine.delete(appointment.session.id); // only the active-booking guard is released; the appointment number is never reused
+>>>>>>> Stashed changes
   return null;
 }

@@ -7,7 +7,11 @@
 import { api } from "@/lib/api";
 import * as mock from "@/lib/mock/doctorConsultations";
 
+<<<<<<< Updated upstream
 const USE_MOCK = process.env.USE_MOCK !== "false";
+=======
+const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
+>>>>>>> Stashed changes
 
 const orNull = async (request) => {
   try {
