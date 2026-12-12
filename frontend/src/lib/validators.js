@@ -10,11 +10,15 @@ export function validateRegister(v) {
   if (v.fullName.trim().length < 3) e.fullName = "Enter your full name.";
   if (!NIC.test(v.nic.trim())) e.nic = "Enter a valid NIC (9 digits + V/X, or 12 digits).";
 
-  const dob = new Date(v.dateOfBirth);
-  if (!v.dateOfBirth || Number.isNaN(dob.getTime())) e.dateOfBirth = "Enter your date of birth.";
-  else if (dob > new Date()) e.dateOfBirth = "Date of birth cannot be in the future.";
+  const dateText = String(v.dateOfBirth ?? "");
+  const dob = new Date(dateText + "T00:00:00Z");
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dateText) || Number.isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== dateText) {
+    e.dateOfBirth = "Enter a valid date of birth.";
+  } else if (dateText > new Date().toISOString().slice(0, 10)) {
+    e.dateOfBirth = "Date of birth cannot be in the future.";
+  }
 
-  if (!v.gender) e.gender = "Select your gender.";
+  if (!["MALE", "FEMALE", "OTHER"].includes(v.gender)) e.gender = "Select your gender.";
   if (!PHONE.test(v.phone.trim())) e.phone = "Enter a phone number like 0771234567.";
   if (!EMAIL.test(v.email.trim())) e.email = "Enter a valid email address.";
   if (v.address.trim().length < 5) e.address = "Enter your address.";
