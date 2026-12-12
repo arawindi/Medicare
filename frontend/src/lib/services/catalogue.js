@@ -4,11 +4,7 @@ import { api } from "@/lib/api";
 import { SPECIALISATIONS, DOCTORS, SESSIONS } from "@/lib/mock/catalogue";
 import { adjustSession } from "@/lib/mock/store";
 
-<<<<<<< Updated upstream
-const USE_MOCK = process.env.USE_MOCK !== "false";
-=======
 const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
->>>>>>> Stashed changes
 
 const withSessions = (doctor, sessions) => ({ ...doctor, sessions: sessions.map(adjustSession) });
 

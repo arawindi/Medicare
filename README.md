@@ -1,20 +1,3 @@
-<<<<<<< Updated upstream
-# MediChannel — IT404050 Assignment 2
-
-Hospital channelling and appointment system project workspace.
-
-## Database design
-
-The PostgreSQL database deliverables are in [database/](database/):
-
-- [ERD.md](database/ERD.md) — Mermaid entity relationship diagram.
-- [schema.sql](database/schema.sql) — PostgreSQL schema, business constraints, overlap protection, and indexes.
-- [seed.sql](database/seed.sql) — fictional local test data.
-- [reports.sql](database/reports.sql) — example dashboard aggregate queries.
-- [README.md](database/README.md) — setup, booking transaction contract, encryption and privacy notes.
-
-Start with the database README before loading the schema. Seed ciphertext is deliberately non-decryptable test data; use an application seeder with fictional values for a real encryption demonstration. Never commit secrets or real patient information.
-=======
 # MediChannel — corrected integrated project (IT404050 Assignment 2)
 
 This package combines the corrected frontend, PostgreSQL schema and the supplied Member 5 Spring Boot backend contribution.
@@ -46,4 +29,3 @@ The frontend API helper sends HTTP requests through its same-origin proxy. The p
 - The SQL seed contains synthetic ciphertext/HMAC fixtures for schema demonstration. Those fixture ciphertext values are not decryptable with the application key. Create fictional demo people through the application when demonstrating encryption.
 - Do not enable mock services in a production deployment. The frontend currently allows mock behaviour only in development and disables it in production.
 - This is not yet the complete group submission: see `docs/INTEGRATION-GAPS.md` for endpoints assigned to other team members and pending group merge work.
->>>>>>> Stashed changes

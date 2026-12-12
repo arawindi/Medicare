@@ -1,9 +1,3 @@
-<<<<<<< Updated upstream
-.env
-.env.local
-node_modules
-.next
-=======
 # Local environment secrets
 .env*
 !.env.example
@@ -15,4 +9,3 @@ node_modules
 # Logs and local tooling
 npm-debug.log*
 .DS_Store
->>>>>>> Stashed changes

@@ -7,16 +7,10 @@ import { validateDoctorProfile } from "@/lib/doctorProfile";
 import { saveDoctorProfile } from "@/lib/actions/managerDoctors";
 
 // Add or edit a doctor profile. Pass `doctor` to edit, nothing to add.
-<<<<<<< Updated upstream
-export default function DoctorProfileForm({ doctor, specialisations }) {
-  const router = useRouter();
-  const [values, setValues] = useState({
-=======
 export default function DoctorProfileForm({ doctor, specialisations, availableAccounts = [] }) {
   const router = useRouter();
   const [values, setValues] = useState({
     userId: "",
->>>>>>> Stashed changes
     fullName: doctor?.fullName ?? "",
     slmcNumber: doctor?.slmcNumber ?? "",
     specialisationId: doctor ? String(doctor.specialisationId) : "",
@@ -56,8 +50,6 @@ export default function DoctorProfileForm({ doctor, specialisations, availableAc
 
   return (
     <form onSubmit={onSubmit} noValidate className="form">
-<<<<<<< Updated upstream
-=======
       {!doctor && <FormField
         label="Doctor login account"
         name="userId"
@@ -67,7 +59,6 @@ export default function DoctorProfileForm({ doctor, specialisations, availableAc
         options={availableAccounts.map((account) => ({ value: String(account.id), label: `${account.fullName} (account #${account.id})` }))}
         hint="Create the DOCTOR login account from the ADMIN area first."
       />}
->>>>>>> Stashed changes
       <FormField label="Full name" name="fullName" value={values.fullName} onChange={setValue("fullName")} error={errors.fullName} maxLength={100} />
       <FormField
         label="SLMC registration number"

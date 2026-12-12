@@ -1,23 +1,10 @@
 import { listCatalogue } from "@/lib/services/managerCatalogue";
-<<<<<<< Updated upstream
-=======
 import { listUnlinkedDoctorAccounts } from "@/lib/services/managerDoctors";
->>>>>>> Stashed changes
 import DoctorProfileForm from "@/components/DoctorProfileForm";
 
 export const metadata = { title: "Add doctor | MediChannel" };
 
 export default async function NewDoctorPage() {
-<<<<<<< Updated upstream
-  const specialisations = await listCatalogue("specialisation");
-  return (
-    <main className="page">
-      <h1>Add doctor</h1>
-      <DoctorProfileForm specialisations={specialisations} />
-    </main>
-  );
-}
-=======
   const [specialisations, availableAccounts] = await Promise.all([
     listCatalogue("specialisation"),
     listUnlinkedDoctorAccounts(),
@@ -32,4 +19,3 @@ export default async function NewDoctorPage() {
     </main>
   );
 }
->>>>>>> Stashed changes

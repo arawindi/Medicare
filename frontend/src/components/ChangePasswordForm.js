@@ -1,9 +1,6 @@
 "use client";
 import { useState } from "react";
-<<<<<<< Updated upstream
-=======
 import { useRouter } from "next/navigation";
->>>>>>> Stashed changes
 import FormField from "./FormField";
 import { changeMyPassword } from "@/lib/actions/account";
 import { validatePasswordChange } from "@/lib/validators";
@@ -11,12 +8,8 @@ import { validatePasswordChange } from "@/lib/validators";
 const EMPTY = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
 // Works for every role, so the staff pages can reuse it too.
-<<<<<<< Updated upstream
-export default function ChangePasswordForm() {
-=======
 export default function ChangePasswordForm({ redirectTo = null }) {
   const router = useRouter();
->>>>>>> Stashed changes
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
@@ -39,12 +32,9 @@ export default function ChangePasswordForm({ redirectTo = null }) {
       if (res.ok) {
         setValues(EMPTY);
         setDone(true);
-<<<<<<< Updated upstream
-=======
         if (redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")) {
           router.replace(redirectTo);
         }
->>>>>>> Stashed changes
       } else {
         setErrors(res.fieldErrors ?? {});
         setFormError(res.message ?? "");

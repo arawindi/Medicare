@@ -16,11 +16,7 @@ doctor: `{ id, fullName, specialisation, qualifications, slmcNumber, fee, bio }`
 session: `{ id, doctorId, date, startTime, endTime, type, room, maxPatients, minutesPerPatient, fee, status, numbersLeft }`
 - type: PHYSICAL or ONLINE (room is null for ONLINE)
 - status: SCHEDULED, OPEN, IN_PROGRESS, COMPLETED, CANCELLED
-<<<<<<< Updated upstream
-- numbersLeft is calculated by the backend (maxPatients minus active appointments)
-=======
 - `numbersLeft` is calculated as `maxPatients - lastAppointmentNumber`. Appointment numbers are never reused, including after cancellation, so this is remaining unallocated numbers rather than active appointments.
->>>>>>> Stashed changes
 
 Errors: `{ message, errors: { field: "message" } }`
 
@@ -64,11 +60,7 @@ Errors: `{ message, errors: { field: "message" } }`
 ## Notifications (CUSTOMER only, only the caller's own; RT-04 also pushes them live over WebSocket)
 
 - `GET /api/notifications` -> `[{ id, type, message, createdAt, read }]`
-<<<<<<< Updated upstream
-  type: CALLED, THREE_AWAY, DELAYED, CANCELLED, CONSULTATION_STARTED
-=======
   type: CALLED, THREE_AWAY, DELAYED, CANCELLED, CONSULTATION_STARTED (database enum values `SESSION_DELAYED` and `SESSION_CANCELLED` are translated for the frontend)
->>>>>>> Stashed changes
 - `GET /api/notifications/unread-count` -> `{ count }`
 - `POST /api/notifications/read-all` -> 204
 
@@ -77,8 +69,6 @@ Errors: `{ message, errors: { field: "message" } }`
 - `GET /api/patients/me` -> `{ fullName, nic, dateOfBirth, gender, phone, email, address }`
 - `PUT /api/patients/me` body `{ fullName, phone, email, address }` -> 200 with the saved profile. NIC, date of birth and gender cannot be changed. 400 with `errors`, 409 if the email is already used (BR-10).
 - `POST /api/auth/change-password` body `{ currentPassword, newPassword }` -> 204. 400 with `errors: { currentPassword: "..." }` when the current password is wrong, or the new one breaks the password rule (BR-10). The same endpoint serves staff, whose temporary password must be changed on first login.
-<<<<<<< Updated upstream
-=======
 
 
 ## Member 5 manager/doctor APIs implemented in the backend archive
@@ -87,4 +77,3 @@ Errors: `{ message, errors: { field: "message" } }`
 - `POST /api/manager/doctors` requires `userId` in addition to the doctor profile fields; an ADMIN must create the login account first. `PUT /api/manager/doctors/{id}` updates the profile and may omit `userId`.
 - `GET/POST/PUT /api/manager/specialisations` and `/api/manager/rooms` provide manager catalogue maintenance.
 - `GET /api/manager/reception/walk-in-sessions` returns today's eligible physical sessions. `POST /api/manager/reception/walk-in` accepts `{ sessionId, fullName, phone, nic }` and is limited to an already registered CUSTOMER whose submitted details match the encrypted account. Reception never receives or supplies the patient's medical reason; the backend stores a generic encrypted walk-in placeholder to satisfy the non-null field.
->>>>>>> Stashed changes

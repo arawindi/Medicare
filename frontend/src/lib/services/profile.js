@@ -3,11 +3,7 @@ import { api } from "@/lib/api";
 import { DEMO_PROFILE } from "@/lib/mock/account";
 import { mockStore } from "@/lib/mock/store";
 
-<<<<<<< Updated upstream
-const USE_MOCK = process.env.USE_MOCK !== "false";
-=======
 const USE_MOCK = process.env.NODE_ENV !== "production" && process.env.USE_MOCK !== "false";
->>>>>>> Stashed changes
 const MOCK_PASSWORD = "Test@1234";
 
 const httpError = (status, message, fieldErrors) => Object.assign(new Error(message), { status, fieldErrors });

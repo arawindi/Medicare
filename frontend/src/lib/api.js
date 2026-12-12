@@ -9,13 +9,9 @@ export async function api(path, { method = "GET", body, headers = {} } = {}) {
     const { cookies } = await import("next/headers");
     const token = (await cookies()).get("mc_token")?.value;
     if (token) h.Authorization = `Bearer ${token}`;
-<<<<<<< Updated upstream
-    url = `${process.env.API_URL}/api${path}`;
-=======
     const apiBase = String(process.env.API_URL ?? "").replace(/\/+$/, "");
     if (!apiBase) throw new Error("API_URL is not configured on the Next.js server.");
     url = `${apiBase}/api${path}`;
->>>>>>> Stashed changes
   } else {
     url = `/api/proxy${path}`;
   }
@@ -32,11 +28,7 @@ export async function api(path, { method = "GET", body, headers = {} } = {}) {
   if (!res.ok) {
     const err = new Error(data?.message ?? "Something went wrong. Try again.");
     err.status = res.status;
-<<<<<<< Updated upstream
-    err.fieldErrors = data?.errors; // { field: "message" } from Bean Validation
-=======
     err.fieldErrors = data?.errors ?? data?.fieldErrors; // consistent Spring validation response
->>>>>>> Stashed changes
     throw err;
   }
   return data;

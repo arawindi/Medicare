@@ -6,9 +6,6 @@ export const runtime = "nodejs";
 async function handler(request, { params }) {
   const { path } = await params;
   const token = request.cookies.get("mc_token")?.value;
-<<<<<<< Updated upstream
-  const url = `${process.env.API_URL}/api/${path.join("/")}${request.nextUrl.search}`;
-=======
   const apiBase = String(process.env.API_URL ?? "").replace(/\/+$/, "");
   if (!apiBase) return NextResponse.json({ message: "API_URL is not configured." }, { status: 503 });
 
@@ -19,7 +16,6 @@ async function handler(request, { params }) {
   }
 
   const url = `${apiBase}/api/${path.join("/")}${request.nextUrl.search}`;
->>>>>>> Stashed changes
 
   const headers = { "Content-Type": "application/json" };
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -34,9 +30,6 @@ async function handler(request, { params }) {
     return NextResponse.json({ message: "Service unavailable. Try again shortly." }, { status: 502 });
   }
 
-<<<<<<< Updated upstream
-  if (res.status === 204) return new NextResponse(null, { status: 204 });
-=======
   if (res.status === 204) return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   const publicRead = request.method === "GET" && (
     path[0] === "doctors" || path[0] === "specialisations" || path[0] === "sessions" || path[0] === "notices"
@@ -44,16 +37,11 @@ async function handler(request, { params }) {
   const cacheControl = publicRead
     ? (res.headers.get("cache-control") ?? "public, max-age=60, stale-while-revalidate=300")
     : "no-store";
->>>>>>> Stashed changes
   return new NextResponse(await res.text(), {
     status: res.status,
     headers: {
       "Content-Type": res.headers.get("content-type") ?? "application/json",
-<<<<<<< Updated upstream
-      "Cache-Control": "no-store", // personal data
-=======
       "Cache-Control": cacheControl,
->>>>>>> Stashed changes
     },
   });
 }
