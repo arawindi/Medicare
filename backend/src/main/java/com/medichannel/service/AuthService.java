@@ -82,7 +82,7 @@ public class AuthService {
                 .failedLoginAttempts((short) 0)
                 .build();
         User saved = userRepository.saveAndFlush(user);
-        // @MapsId derives patients.user_id from the persisted User. Do not preset the new Patient ID:\n        // a non-null ID makes Spring Data treat the instance as detached and call merge().\n        patientRepository.save(Patient.builder().user(saved).gender(cleanGender).build());
+        // @MapsId derives patients.user_id from the persisted User. Do not preset the new Patient ID:\n        // a non-null ID makes Spring Data treat the instance as detached and call merge().\n        patientRepository.saveAndFlush(Patient.builder().user(saved).gender(cleanGender).build());
         auditLogService.record(saved.getId(), "REGISTER", "USER", String.valueOf(saved.getId()), ipAddress);
 
         String token = jwtTokenProvider.generateToken(saved.getId(), saved.getEmail(), saved.getRole().name());
