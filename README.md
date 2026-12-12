@@ -10,6 +10,14 @@ This package combines the corrected frontend, PostgreSQL schema and the supplied
 - `docs/INTEGRATION-GAPS.md` — frontend APIs that still need to be supplied by other group members.
 - `docs/REPAIR-NOTES.md` — summary of the corrections and verification limits.
 
+## Hosted deployment source and schema recovery (2026-12-12)
+
+This repository is the verified source for the connected Vercel **medicare** frontend and **medichannel-api** backend deployments. The **public application schema only** (13 tables, 8 enums, associated constraints, triggers, and indexes) has been exported from the hosted Neon PostgreSQL 18 database into `database/hosted_public_schema_20261212.sql`; no production rows, passwords, tokens, or encryption/database credentials are included.
+
+- [Hosted recovery guide](docs/HOSTED_RECOVERY_GUIDE.md) — project structure, safe restore, backup limitations, deployment steps.
+- [Deployed configuration inventory](docs/DEPLOYED_CONFIGURATION.md) — live project links and required environment **variable names**, no secret values.
+- [Schema-only snapshot](database/hosted_public_schema_20261212.sql) — rebuild in a new empty database only; not an in-place migration or a backup of live records.
+
 ## Local setup
 
 1. Install Java 21, Maven 3.9+, Node.js 20+, npm and PostgreSQL 15+.
