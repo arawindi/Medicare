@@ -12,7 +12,7 @@ export function validateRegister(v) {
 
   const dateText = String(v.dateOfBirth ?? "");
   const dob = new Date(dateText + "T00:00:00Z");
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(dateText) || Number.isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== dateText) {
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dateText) || Number.isNaN(dob.getTime()) || dob.toISOString().slice(0, 10) !== dateText) {
     e.dateOfBirth = "Enter a valid date of birth.";
   } else if (dateText > new Date().toISOString().slice(0, 10)) {
     e.dateOfBirth = "Date of birth cannot be in the future.";
