@@ -82,7 +82,8 @@ public class AuthService {
                 .failedLoginAttempts((short) 0)
                 .build();
         User saved = userRepository.saveAndFlush(user);
-        patientRepository.save(Patient.builder().id(saved.getId()).user(saved).gender(cleanGender).build());
+        // @MapsId derives patients.user_id from the persisted User; keep the new Patient ID null.
+        patientRepository.saveAndFlush(Patient.builder().user(saved).gender(cleanGender).build());
         auditLogService.record(saved.getId(), "REGISTER", "USER", String.valueOf(saved.getId()), ipAddress);
 
         String token = jwtTokenProvider.generateToken(saved.getId(), saved.getEmail(), saved.getRole().name());
