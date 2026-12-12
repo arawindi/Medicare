@@ -1,0 +1,11 @@
+# Local environment secrets
+.env*
+!.env.example
+
+# Generated dependencies and builds
+node_modules
+.next
+
+# Logs and local tooling
+npm-debug.log*
+.DS_Store

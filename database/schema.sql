@@ -66,6 +66,7 @@ CREATE TABLE doctors (
     slmc_registration_no VARCHAR(30) NOT NULL UNIQUE,
     name_search_tokens   BYTEA[] NOT NULL DEFAULT '{}',
     qualifications       TEXT NOT NULL,
+    default_fee_lkr      NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (default_fee_lkr >= 0),
     bio                  TEXT,
     is_public            BOOLEAN NOT NULL DEFAULT TRUE,
     created_at           TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -178,6 +179,41 @@ CREATE TRIGGER appointments_validate_write
     BEFORE INSERT OR UPDATE ON appointments
     FOR EACH ROW EXECUTE FUNCTION validate_appointment_write();
 
+-- Allocated queue numbers and their appointment identity are permanent history.
+CREATE FUNCTION protect_appointment_allocation() RETURNS TRIGGER
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.session_id <> OLD.session_id
+       OR NEW.patient_id <> OLD.patient_id
+       OR NEW.appointment_number <> OLD.appointment_number
+       OR NEW.booking_reference <> OLD.booking_reference THEN
+        RAISE EXCEPTION 'appointment allocation identity cannot be changed';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER appointments_allocation_immutable
+    BEFORE UPDATE ON appointments
+    FOR EACH ROW EXECUTE FUNCTION protect_appointment_allocation();
+
+CREATE FUNCTION protect_session_counters() RETURNS TRIGGER
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.last_appointment_number < OLD.last_appointment_number THEN
+        RAISE EXCEPTION 'allocated appointment numbers cannot be released or reused';
+    END IF;
+    IF NEW.now_serving_number < OLD.now_serving_number THEN
+        RAISE EXCEPTION 'now-serving number cannot move backwards';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER sessions_counters_monotonic
+    BEFORE UPDATE ON sessions
+    FOR EACH ROW EXECUTE FUNCTION protect_session_counters();
+
 -- Allocate numbers in a transaction: lock the session row, check capacity/cut-off,
 -- increment last_appointment_number, then insert. Cancelled numbers stay allocated.
 CREATE UNIQUE INDEX appointments_one_active_per_patient_session
@@ -288,6 +324,26 @@ CREATE TRIGGER consultations_no_delete
     BEFORE DELETE ON consultations FOR EACH ROW EXECUTE FUNCTION prevent_history_delete();
 CREATE TRIGGER chat_messages_no_delete
     BEFORE DELETE ON chat_messages FOR EACH ROW EXECUTE FUNCTION prevent_history_delete();
+
+-- Keep update timestamps consistent for ORM and JDBC changes alike.
+CREATE FUNCTION touch_updated_at() RETURNS TRIGGER
+LANGUAGE plpgsql AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER users_touch_updated_at
+    BEFORE UPDATE ON users FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+CREATE TRIGGER sessions_touch_updated_at
+    BEFORE UPDATE ON sessions FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+CREATE TRIGGER appointments_touch_updated_at
+    BEFORE UPDATE ON appointments FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+CREATE TRIGGER consultations_touch_updated_at
+    BEFORE UPDATE ON consultations FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
+CREATE TRIGGER notices_touch_updated_at
+    BEFORE UPDATE ON notices FOR EACH ROW EXECUTE FUNCTION touch_updated_at();
 
 CREATE INDEX sessions_search_idx ON sessions (starts_at, session_type, status);
 CREATE INDEX sessions_doctor_schedule_idx ON sessions (doctor_id, starts_at DESC);
