@@ -29,9 +29,11 @@ export async function POST(request) {
   const errors = {};
   if (fullName.length < 3) errors.fullName = "Enter your full name.";
   if (!NIC.test(nic)) errors.nic = "Enter a valid NIC (9 digits + V/X, or 12 digits).";
-  if (!dateOfBirth || Number.isNaN(Date.parse(dateOfBirth))) {
-    errors.dateOfBirth = "Enter your date of birth.";
-  } else if (new Date(`${dateOfBirth}T23:59:59`) > new Date()) {
+  const parsedDob = new Date(dateOfBirth + "T00:00:00Z");
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dateOfBirth) ||
+      Number.isNaN(parsedDob.getTime()) || parsedDob.toISOString().slice(0, 10) !== dateOfBirth) {
+    errors.dateOfBirth = "Enter a valid date of birth.";
+  } else if (dateOfBirth > new Date().toISOString().slice(0, 10)) {
     errors.dateOfBirth = "Date of birth cannot be in the future.";
   }
   if (!["MALE", "FEMALE", "OTHER"].includes(gender)) errors.gender = "Select your gender.";
