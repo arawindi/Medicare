@@ -6,6 +6,8 @@ server:
     min-response-size: 1024
 
 spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
   application:
     name: medichannel-api
   jackson:
