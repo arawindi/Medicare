@@ -71,5 +71,6 @@ export async function POST(request) {
   if (!res.ok) {
     return NextResponse.json(data ?? { message: "Registration failed." }, { status: res.status });
   }
-  return NextResponse.json(data, { status: res.status });
+  // Registration is followed by a separate login; never expose the backend JWT to browser JavaScript.
+  return NextResponse.json({ role: "CUSTOMER", mustChangePassword: false }, { status: 201, headers: { "Cache-Control": "no-store" } });
 }
