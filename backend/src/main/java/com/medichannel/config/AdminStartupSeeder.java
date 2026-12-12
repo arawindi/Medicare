@@ -47,7 +47,7 @@ public class AdminStartupSeeder implements CommandLineRunner {
                 .passwordHash(passwordEncoder.encode(adminPassword))
                 .role(Role.ADMIN)
                 .active(true)
-                .mustChangePassword(false)
+                .mustChangePassword(true)
                 .failedLoginAttempts((short) 0)
                 .build();
 
